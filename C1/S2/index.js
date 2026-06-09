@@ -115,6 +115,7 @@
 // })
 // console.log(out_obj)
 
+
 // Q10
 // const in_obj={ a: [1, [2, [3]]], b: [4, [5]] }
 // const out_obj={}
@@ -139,5 +140,13 @@ category.forEach(function(data){
         }
     })
 })
+let max_count=0;
+let max_item;
 const items=Object.keys(counter_stat)
-console.log(counter_stat)
+items.forEach(function(item){
+    if(counter_stat[item]>max_count){
+        max_count=counter_stat[item]
+        max_item=item
+    }
+})
+console.log(max_item)
