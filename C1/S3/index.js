@@ -1,19 +1,17 @@
 const fs=require("fs")
 
-//Q1
-// fs.readFile("users.json","utf-8",function(err,data){
-//     if(err){
-//         console.error(err)
-//     }
-//     const json_data=JSON.parse(data)
-//     json_data.forEach(function(data){
-//         fs.appendFile("emails.txt",`${data.email}\n`,(err)=>{
-//             if(err){
-//                 console.error(err)
-//             }
-//         })
-//     })
-// })
+// Q1
+fs.readFile("users.json","utf-8",function(err,data){
+    if(err){
+        console.error(err)
+    }
+    const json_data=JSON.parse(data)
+    const ans=json_data.map((data)=>data.email)
+    console.log(ans)
+    fs.writeFile("emails.txt",ans.join("\n"),function(e){
+        if(e) return e
+    })
+})
 
 //Q2
 // const marks=[]
@@ -82,19 +80,19 @@ const fs=require("fs")
 
 
 //Q5
-fs.readFile("student.json","utf-8",function(e,data){
-    const json_data=JSON.parse(data)
-    fs.readFile("marks_copy.json","utf-8",function(e,data){
-        const json_mark_data=JSON.parse(data)
+// fs.readFile("student.json","utf-8",function(e,data){
+//     const json_data=JSON.parse(data)
+//     fs.readFile("marks_copy.json","utf-8",function(e,data){
+//         const json_mark_data=JSON.parse(data)
 
-        json_data.forEach(function(data){
-            json_mark_data.forEach(function(mark_data){
-                if(data.id==mark_data.id){
-                    fs.appendFile("report.txt",`${data.name} - ${mark_data.marks}\n`,function(e){
-                        if(e) return console.error(e)
-                    })
-                }
-            })
-        })
-    })
-})
+//         json_data.forEach(function(data){
+//             json_mark_data.forEach(function(mark_data){
+//                 if(data.id==mark_data.id){
+//                     fs.appendFile("report.txt",`${data.name} - ${mark_data.marks}\n`,function(e){
+//                         if(e) return console.error(e)
+//                     })
+//                 }
+//             })
+//         })
+//     })
+// })
